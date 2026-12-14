@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+
+{% block title %}Rol de Membros - Fontis_v01{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+        <div>
+            <h1 class="text-xl font-bold text-slate-800">Rol de Membros</h1>
+            <p class="text-xs text-slate-500">Cadastro e acompanhamento de membros e liderança.</p>
+        </div>
+        <div class="mt-3 sm:mt-0 flex space-x-2">
+            <a href="{% url 'mapa_geral' %}" class="bg-brand-50 hover:bg-brand-100 text-brand-700 px-3 py-1.5 rounded-lg text-xs font-semibold border border-brand-200 flex items-center space-x-1">
+                <i class="fa-solid fa-map-pin"></i>
+                <span>Ver no Mapa</span>
+            </a>
+            <a href="/admin/membros/membro/add/" class="bg-brand-600 hover:bg-brand-700 text-white px-3 py-1.5 rounded-lg text-xs font-semibold shadow flex items-center space-x-1">
+                <i class="fa-solid fa-plus"></i>
+                <span>Cadastrar Membro</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Tabela de Membros -->
+    <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-slate-200 text-sm">
+                <thead class="bg-slate-50 text-slate-600 text-xs font-semibold uppercase">
+                    <tr>
+                        <th class="py-3 px-4 text-left">Nome</th>
+                        <th class="py-3 px-4 text-left">Cargo</th>
+                        <th class="py-3 px-4 text-left">Congregação</th>
+                        <th class="py-3 px-4 text-left">Contato</th>
+                        <th class="py-3 px-4 text-center">Situação</th>
+                        <th class="py-3 px-4 text-center">Geo?</th>
+                        <th class="py-3 px-4 text-right">Ações</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    {% for m in membros %}
+                    <tr class="hover:bg-slate-50 transition">
+                        <td class="py-3 px-4 font-semibold text-slate-800">
+                            <a href="{% url 'membro_detail' m.id %}" class="hover:text-sky-600">{{ m.nome }}</a>
+                        </td>
+                        <td class="py-3 px-4 text-slate-600">{{ m.get_cargo_display }}</td>
+                        <td class="py-3 px-4 text-slate-600">{{ m.congregacao.nome|default:"-" }}</td>
+                        <td class="py-3 px-4 text-slate-600">{{ m.telefone_celular|default:m.email|default:"-" }}</td>
+                        <td class="py-3 px-4 text-center">
+                            <span class="text-[11px] px-2 py-0.5 rounded-full font-bold {% if m.situacao == 'ATIVO' %}bg-emerald-100 text-emerald-800{% else %}bg-slate-100 text-slate-600{% endif %}">
+                                {{ m.get_situacao_display }}
+                            </span>
+                        </td>
+                        <td class="py-3 px-4 text-center">
+                            {% if m.localizacao %}
+                                <span class="text-emerald-600" title="Coordenada cadastrada"><i class="fa-solid fa-location-dot"></i></span>
+                            {% else %}
+                                <span class="text-slate-300" title="Sem coordenada"><i class="fa-solid fa-location-dot"></i></span>
+                            {% endif %}
+                        </td>
+                        <td class="py-3 px-4 text-right space-x-2">
+                            <a href="{% url 'membro_detail' m.id %}" class="text-xs text-sky-600 hover:underline font-semibold">Ficha</a>
+                            <a href="{% url 'membro_certificado_batismo' m.id %}" class="text-xs text-amber-600 hover:underline font-semibold" target="_blank">Certificado</a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="7" class="py-8 text-center text-slate-400">Nenhum membro cadastrado.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+
+{% block title %}Relatório de Aniversariantes - Fontis_v01{% endblock %}
+
+{% block content %}
+<div class="space-y-6 max-w-4xl mx-auto">
+
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between bg-white p-4 rounded-xl border border-slate-200 shadow-sm no-print">
+        <div>
+            <h1 class="text-xl font-bold text-slate-800">Relatório de Aniversariantes</h1>
+            <p class="text-xs text-slate-500">Substitui o antigo relatório Aniversariantes.rav do DISCIPULUS.</p>
+        </div>
+        <div class="mt-3 sm:mt-0 flex items-center space-x-3">
+            <form method="get" class="flex items-center space-x-2">
+                <label for="mes" class="text-xs font-semibold text-slate-600">Mês:</label>
+                <select name="mes" id="mes" onchange="this.form.submit()" class="text-xs border border-slate-300 rounded-lg p-1.5 bg-white">
+                    <option value="1" {% if mes_selecionado == 1 %}selected{% endif %}>Janeiro</option>
+                    <option value="2" {% if mes_selecionado == 2 %}selected{% endif %}>Fevereiro</option>
+                    <option value="3" {% if mes_selecionado == 3 %}selected{% endif %}>Março</option>
+                    <option value="4" {% if mes_selecionado == 4 %}selected{% endif %}>Abril</option>
+                    <option value="5" {% if mes_selecionado == 5 %}selected{% endif %}>Maio</option>
+                    <option value="6" {% if mes_selecionado == 6 %}selected{% endif %}>Junho</option>
+                    <option value="7" {% if mes_selecionado == 7 %}selected{% endif %}>Julho</option>
+                    <option value="8" {% if mes_selecionado == 8 %}selected{% endif %}>Agosto</option>
+                    <option value="9" {% if mes_selecionado == 9 %}selected{% endif %}>Setembro</option>
+                    <option value="10" {% if mes_selecionado == 10 %}selected{% endif %}>Outubro</option>
+                    <option value="11" {% if mes_selecionado == 11 %}selected{% endif %}>Novembro</option>
+                    <option value="12" {% if mes_selecionado == 12 %}selected{% endif %}>Dezembro</option>
+                </select>
+            </form>
+            <button onclick="window.print()" class="bg-sky-600 hover:bg-sky-700 text-white px-3 py-1.5 rounded-md text-xs font-semibold shadow">
+                Imprimir
+            </button>
+        </div>
+    </div>
+
+    <!-- Tabela de Aniversariantes -->
+    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm print:p-0 print:border-none print:shadow-none">
+        <div class="border-b pb-3 mb-4">
+            <h2 class="text-lg font-bold text-slate-900">Aniversariantes do Mês</h2>
+            <p class="text-xs text-slate-500">Membros ativos em comunhão</p>
+        </div>
+
+        <table class="min-w-full divide-y divide-slate-200 text-sm">
+            <thead class="bg-slate-50 text-slate-600 text-xs font-semibold uppercase">
+                <tr>
+                    <th class="py-2.5 px-3 text-center w-16">Dia</th>
+                    <th class="py-2.5 px-3 text-left">Nome</th>
+                    <th class="py-2.5 px-3 text-left">Cargo</th>
+                    <th class="py-2.5 px-3 text-left">Congregação</th>
+                    <th class="py-2.5 px-3 text-left">Contato</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+                {% for a in aniversariantes %}
+                <tr>
+                    <td class="py-2.5 px-3 text-center font-bold text-sky-700">{{ a.data_nascimento|date:"d" }}</td>
+                    <td class="py-2.5 px-3 font-semibold text-slate-800">{{ a.nome }}</td>
+                    <td class="py-2.5 px-3 text-slate-600 text-xs">{{ a.get_cargo_display }}</td>
+                    <td class="py-2.5 px-3 text-slate-600 text-xs">{{ a.congregacao.nome|default:"-" }}</td>
+                    <td class="py-2.5 px-3 text-slate-600 text-xs">{{ a.telefone_celular|default:"-" }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5" class="py-6 text-center text-slate-400 text-xs">Nenhum aniversariante para o mês selecionado.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,77 @@
+
+services:
+  # ============================================================================
+  # Banco de Dados: PostgreSQL 16 + PostGIS 3.4 (Versão Alpine Leve e Otimizada)
+  # ============================================================================
+  db:
+    image: postgis/postgis:16-3.4-alpine
+    container_name: fontis_postgis_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-fontis_db}
+      POSTGRES_USER: ${DB_USER:-fontis_user}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-fontis_secret_pass}
+      PGDATA: /var/lib/postgresql/data/pgdata
+    command: >
+      postgres
+        -c shared_buffers=256MB
+        -c work_mem=16MB
+        -c maintenance_work_mem=64MB
+        -c effective_cache_size=768MB
+        -c max_connections=100
+        -c checkpoint_completion_target=0.9
+        -c wal_buffers=16MB
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./docker/init-postgis.sh:/docker-entrypoint-initdb.d/init-postgis.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-fontis_user} -d ${DB_NAME:-fontis_db}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    networks:
+      - fontis_network
+
+  # ============================================================================
+  # Aplicação Web: Django 5 + GeoDjango
+  # ============================================================================
+  web:
+    build: .
+    container_name: fontis_django_web
+    restart: unless-stopped
+    command: >
+      sh -c "python manage.py makemigrations &&
+             python manage.py migrate &&
+             python manage.py collectstatic --noinput &&
+             python manage.py runserver 0.0.0.0:8000"
+    volumes:
+      - .:/app
+      - static_volume:/app/staticfiles
+      - media_volume:/app/media
+    ports:
+      - "${DJANGO_PORT:-8000}:8000"
+    env_file:
+      - .env
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - fontis_network
+
+# ==============================================================================
+# Volumes e Redes Persistentes
+# ==============================================================================
+volumes:
+  postgres_data:
+    driver: local
+  static_volume:
+    driver: local
+  media_volume:
+    driver: local
+
+networks:
+  fontis_network:
+    driver: bridge

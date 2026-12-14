@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Fontis_v01 - Gestão Eclesiástica & Espacial{% endblock %}</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0f7ff',
+                            100: '#e0effe',
+                            500: '#0284c7',
+                            600: '#0369a1',
+                            700: '#075985',
+                            800: '#0c4a6e',
+                            900: '#082f49',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Leaflet CSS & JS para Mapas Espaciais -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    
+    <!-- FontAwesome / Ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white !important; }
+        }
+    </style>
+    {% block extra_head %}{% endblock %}
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col">
+
+    <!-- Top Navigation Bar -->
+    <nav class="bg-brand-900 text-white shadow-md no-print sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center space-x-3">
+                    <a href="{% url 'dashboard' %}" class="flex items-center space-x-2 text-xl font-bold tracking-tight">
+                        <i class="fa-solid fa-church text-sky-400"></i>
+                        <span>Fontis <span class="text-sky-400">v01</span></span>
+                    </a>
+                    <span class="text-xs bg-sky-800 text-sky-200 px-2 py-0.5 rounded-full font-mono">GeoDjango + PostGIS</span>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-6 text-sm font-medium">
+                    <a href="{% url 'dashboard' %}" class="hover:text-sky-300 transition-colors"><i class="fa-solid fa-chart-line mr-1"></i> Dashboard</a>
+                    <a href="{% url 'mapa_geral' %}" class="hover:text-sky-300 transition-colors"><i class="fa-solid fa-map-location-dot mr-1"></i> Mapa Espacial</a>
+                    <a href="{% url 'congregacao_list' %}" class="hover:text-sky-300 transition-colors"><i class="fa-solid fa-building-columns mr-1"></i> Congregações</a>
+                    <a href="{% url 'membro_list' %}" class="hover:text-sky-300 transition-colors"><i class="fa-solid fa-users mr-1"></i> Membros</a>
+                    <a href="{% url 'contribuicao_list' %}" class="hover:text-sky-300 transition-colors"><i class="fa-solid fa-hand-holding-dollar mr-1"></i> Dízimos / Ofertas</a>
+                    <a href="{% url 'relatorio_aniversariantes' %}" class="hover:text-sky-300 transition-colors"><i class="fa-solid fa-cake-candles mr-1"></i> Aniversariantes</a>
+                </div>
+
+                <div class="flex items-center space-x-3">
+                    <a href="/admin/" class="bg-sky-600 hover:bg-sky-500 text-white px-3 py-1.5 rounded-md text-xs font-semibold shadow transition-all flex items-center space-x-1">
+                        <i class="fa-solid fa-sliders"></i>
+                        <span>Django Admin</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500 no-print">
+        <div class="max-w-7xl mx-auto px-4">
+            Fontis_v01 &copy; 2026 - Sistema de Gestão Eclesiástica Espacial (Baseado na arquitetura do DISCIPULUS com GeoDjango & PostGIS)
+        </div>
+    </footer>
+
+    {% block extra_scripts %}{% endblock %}
+</body>
+</html>

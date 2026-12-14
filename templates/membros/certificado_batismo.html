@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Certificado de Batismo - {{ membro.nome }}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Great+Vibes&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        @media print {
+            .no-print { display: none !important; }
+            body { padding: 0 !important; margin: 0 !important; }
+            @page { size: landscape; margin: 10mm; }
+        }
+        .font-cinzel { font-family: 'Cinzel', serif; }
+        .font-cursive { font-family: 'Great Vibes', cursive; }
+        .font-lora { font-family: 'Lora', serif; }
+        .certificate-border {
+            border: 12px double #0c4a6e;
+            outline: 2px solid #0284c7;
+            outline-offset: -8px;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 flex flex-col items-center justify-center p-6 min-h-screen">
+
+    <div class="no-print mb-4 flex space-x-3">
+        <button onclick="window.print()" class="bg-sky-700 hover:bg-sky-800 text-white px-5 py-2 rounded-lg font-bold shadow text-sm">
+            🖨️ Imprimir Certificado
+        </button>
+        <button onclick="window.close()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 px-5 py-2 rounded-lg font-bold text-sm">
+            Fechar
+        </button>
+    </div>
+
+    <!-- Layout do Certificado Paisagem A4 -->
+    <div class="bg-white certificate-border w-[1050px] h-[720px] p-12 flex flex-col justify-between text-center shadow-2xl relative">
+        
+        <!-- Marca d'água / Ícone sutil de fundo -->
+        <div class="absolute inset-0 flex items-center justify-center opacity-[0.03] pointer-events-none">
+            <svg class="w-96 h-96" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2L4 10h5v12h6V10h5L12 2z"/>
+            </svg>
+        </div>
+
+        <!-- Topo -->
+        <div>
+            <p class="font-cinzel text-xs tracking-[0.3em] uppercase text-sky-800 font-bold">Igreja Evangélica &bull; Ministério Cristão</p>
+            <h1 class="font-cinzel text-4xl text-slate-900 tracking-wider font-extrabold mt-3">CERTIFICADO DE BATISMO</h1>
+            <p class="font-lora italic text-xs text-slate-500 mt-2">
+                "Portanto ide, fazei discípulos de todas as nações, batizando-os em nome do Pai, e do Filho, e do Espírito Santo." (Mateus 28:19)
+            </p>
+        </div>
+
+        <!-- Corpo do Texto -->
+        <div class="my-auto px-16 space-y-4">
+            <p class="font-lora text-base text-slate-700 leading-relaxed">
+                Certificamos que o(a) irmão(ã)
+            </p>
+            <p class="font-cinzel text-3xl font-bold text-sky-950 border-b-2 border-slate-300 pb-2 max-w-2xl mx-auto tracking-wide">
+                {{ membro.nome }}
+            </p>
+            <p class="font-lora text-base text-slate-700 leading-relaxed max-w-3xl mx-auto">
+                desceu às águas batismais em solene profissão de sua fé em nosso Senhor e Salvador Jesus Cristo,
+                sendo admitido(a) como membro em plena comunhão na 
+                <b class="text-slate-900">{{ membro.congregacao.nome|default:"Igreja Sede" }}</b>.
+            </p>
+
+            <p class="font-lora text-sm text-slate-600 mt-4">
+                Realizado no dia <b class="text-slate-900">{{ membro.data_batismo|date:"d \d\e F \d\e Y"|default:"___/___/______" }}</b>, 
+                tendo como oficiante o pastor <b class="text-slate-900">{{ membro.pastor_batismo|default:"________________________" }}</b>.
+            </p>
+        </div>
+
+        <!-- Assinaturas e Rodapé -->
+        <div class="grid grid-cols-2 gap-20 px-16 pt-6">
+            <div>
+                <div class="border-t border-slate-600 w-full mb-1"></div>
+                <p class="font-cinzel text-xs font-bold text-slate-800">Pastor Celebrante</p>
+            </div>
+            <div>
+                <div class="border-t border-slate-600 w-full mb-1"></div>
+                <p class="font-cinzel text-xs font-bold text-slate-800">Pastor Presidente / Secretaria</p>
+            </div>
+        </div>
+
+        <div class="text-[10px] text-slate-400 font-mono">
+            Registro do Livro de Batismos &bull; Rol de Membro Nº {{ membro.id|stringformat:"05d" }} &bull; Fontis_v01 Eclesiástico
+        </div>
+
+    </div>
+</body>
+</html>

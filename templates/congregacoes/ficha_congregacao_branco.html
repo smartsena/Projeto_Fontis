@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+
+{% block title %}Ficha da Congregação em Branco - Fontis_v01{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto space-y-6">
+
+    <div class="flex items-center justify-between bg-white p-4 rounded-xl border border-slate-200 shadow-sm no-print">
+        <div>
+            <h1 class="text-xl font-bold text-slate-800">Ficha de Congregação em Branco</h1>
+            <p class="text-xs text-slate-500">Modelo para preenchimento manual impresso (Relat_Ficha_Cong_branco.rav).</p>
+        </div>
+        <button onclick="window.print()" class="bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 rounded-lg text-sm font-semibold shadow">
+            Imprimir Ficha
+        </button>
+    </div>
+
+    <div class="bg-white p-8 rounded-xl border border-slate-200 shadow-sm space-y-6 print:border-none print:p-0">
+        <div class="border-b-2 border-slate-900 pb-4 text-center">
+            <h2 class="text-xl font-bold uppercase tracking-wider text-slate-900">Cadastro de Congregação / Filial / Patrimônio</h2>
+            <p class="text-xs text-slate-500">Igreja Evangélica &bull; Secretaria Geral</p>
+        </div>
+
+        <div class="space-y-4 text-sm">
+            <div>
+                <label class="block text-xs font-bold text-slate-600 uppercase">Nome da Congregação / Filial:</label>
+                <div class="border-b border-slate-400 h-8"></div>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 uppercase">Pastor / Dirigente Responsável:</label>
+                    <div class="border-b border-slate-400 h-8"></div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 uppercase">Data de Fundação / Inauguração:</label>
+                    <div class="border-b border-slate-400 h-8"></div>
+                </div>
+            </div>
+            <div>
+                <label class="block text-xs font-bold text-slate-600 uppercase">Endereço Completo (Rua, Nº, Bairro, Cidade, UF):</label>
+                <div class="border-b border-slate-400 h-8"></div>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 uppercase">Telefone de Contato:</label>
+                    <div class="border-b border-slate-400 h-8"></div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 uppercase">E-mail Oficial:</label>
+                    <div class="border-b border-slate-400 h-8"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="pt-6 border-t border-slate-200">
+            <h3 class="text-xs font-bold text-slate-700 uppercase mb-3">Lista de Bens Patrimoniais (Móveis e Imóveis)</h3>
+            <table class="min-w-full border border-slate-300 text-xs">
+                <thead>
+                    <tr class="bg-slate-100">
+                        <th class="border border-slate-300 p-2 text-left">Item / Descrição</th>
+                        <th class="border border-slate-300 p-2 text-center w-20">Qtd</th>
+                        <th class="border border-slate-300 p-2 text-center w-28">Próprio / Alugado</th>
+                        <th class="border border-slate-300 p-2 text-right w-36">Valor Estimado (R$)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for i in "123456" %}
+                    <tr>
+                        <td class="border border-slate-300 h-7"></td>
+                        <td class="border border-slate-300 h-7"></td>
+                        <td class="border border-slate-300 h-7"></td>
+                        <td class="border border-slate-300 h-7"></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="grid grid-cols-2 gap-8 pt-12 text-center text-xs">
+            <div>
+                <div class="border-t border-slate-600 w-3/4 mx-auto mb-1"></div>
+                <p>Pastor / Dirigente da Congregação</p>
+            </div>
+            <div>
+                <div class="border-t border-slate-600 w-3/4 mx-auto mb-1"></div>
+                <p>Pastor Presidente / Secretaria Geral</p>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

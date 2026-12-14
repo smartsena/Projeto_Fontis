@@ -1,0 +1,142 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - Fontis_v01{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+
+    <!-- Header / Boas-vindas -->
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+        <div>
+            <h1 class="text-2xl font-bold text-slate-800">Painel Geral de Gestão</h1>
+            <p class="text-sm text-slate-500 mt-1">Visão consolidada de membros, congregações georreferenciadas e finanças.</p>
+        </div>
+        <div class="mt-4 md:mt-0 flex space-x-3">
+            <a href="{% url 'mapa_geral' %}" class="bg-brand-600 hover:bg-brand-700 text-white px-4 py-2 rounded-lg text-sm font-semibold shadow-sm flex items-center space-x-2 transition">
+                <i class="fa-solid fa-map-location-dot"></i>
+                <span>Ver Mapa Espacial</span>
+            </a>
+            <a href="/admin/membros/membro/add/" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2 rounded-lg text-sm font-semibold border border-slate-300 transition flex items-center space-x-1">
+                <i class="fa-solid fa-user-plus"></i>
+                <span>Novo Membro</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Cards de Métricas -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- Congregações -->
+        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center space-x-4">
+            <div class="w-12 h-12 rounded-lg bg-sky-100 text-sky-700 flex items-center justify-center text-xl">
+                <i class="fa-solid fa-building-columns"></i>
+            </div>
+            <div>
+                <p class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Congregações</p>
+                <p class="text-2xl font-bold text-slate-800">{{ total_congregacoes }}</p>
+            </div>
+        </div>
+
+        <!-- Membros Ativos -->
+        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center space-x-4">
+            <div class="w-12 h-12 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl">
+                <i class="fa-solid fa-user-check"></i>
+            </div>
+            <div>
+                <p class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Membros Ativos</p>
+                <p class="text-2xl font-bold text-slate-800">{{ total_membros }}</p>
+            </div>
+        </div>
+
+        <!-- Total de Registros -->
+        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center space-x-4">
+            <div class="w-12 h-12 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center text-xl">
+                <i class="fa-solid fa-address-book"></i>
+            </div>
+            <div>
+                <p class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Total Rol Geral</p>
+                <p class="text-2xl font-bold text-slate-800">{{ total_membros_geral }}</p>
+            </div>
+        </div>
+
+        <!-- Arrecadação do Mês -->
+        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center space-x-4">
+            <div class="w-12 h-12 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center text-xl">
+                <i class="fa-solid fa-hand-holding-dollar"></i>
+            </div>
+            <div>
+                <p class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Entradas do Mês</p>
+                <p class="text-2xl font-bold text-slate-800">R$ {{ arrecadacao_mes|floatformat:2 }}</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Grid Inferior: Congregações e Aniversariantes -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        
+        <!-- Congregações Recentes -->
+        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-base font-bold text-slate-800 flex items-center space-x-2">
+                    <i class="fa-solid fa-landmark text-sky-600"></i>
+                    <span>Congregações e Filiais</span>
+                </h2>
+                <a href="{% url 'congregacao_list' %}" class="text-xs text-sky-600 hover:underline">Ver todas</a>
+            </div>
+
+            <div class="divide-y divide-slate-100">
+                {% for cong in ultimas_congregacoes %}
+                <div class="py-3 flex items-center justify-between">
+                    <div>
+                        <a href="{% url 'congregacao_detail' cong.id %}" class="font-semibold text-slate-800 hover:text-sky-600">
+                            {{ cong.nome }}
+                        </a>
+                        <p class="text-xs text-slate-500">{{ cong.cidade }}/{{ cong.uf }} &bull; Resp: {{ cong.responsavel|default:"Não informado" }}</p>
+                    </div>
+                    <div>
+                        {% if cong.localizacao %}
+                            <span class="text-xs bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded border border-emerald-200"><i class="fa-solid fa-location-dot"></i> Georreferenciada</span>
+                        {% else %}
+                            <span class="text-xs bg-slate-50 text-slate-400 px-2 py-0.5 rounded border border-slate-200">Sem Coordenada</span>
+                        {% endif %}
+                    </div>
+                </div>
+                {% empty %}
+                <p class="text-sm text-slate-400 py-4 text-center">Nenhuma congregação cadastrada ainda.</p>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Aniversariantes do Mês -->
+        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-base font-bold text-slate-800 flex items-center space-x-2">
+                    <i class="fa-solid fa-cake-candles text-amber-500"></i>
+                    <span>Aniversariantes deste Mês</span>
+                </h2>
+                <a href="{% url 'relatorio_aniversariantes' %}" class="text-xs text-sky-600 hover:underline">Ver relatório completo</a>
+            </div>
+
+            <div class="divide-y divide-slate-100">
+                {% for mem in aniversariantes_mes %}
+                <div class="py-3 flex items-center justify-between">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-8 h-8 rounded-full bg-amber-100 text-amber-700 font-bold text-xs flex items-center justify-center">
+                            {{ mem.data_nascimento|date:"d" }}
+                        </div>
+                        <div>
+                            <a href="{% url 'membro_detail' mem.id %}" class="font-semibold text-slate-800 hover:text-sky-600 text-sm">
+                                {{ mem.nome }}
+                            </a>
+                            <p class="text-xs text-slate-400">{{ mem.get_cargo_display }} &bull; {{ mem.congregacao.nome|default:"Sem vínculo" }}</p>
+                        </div>
+                    </div>
+                    <span class="text-xs text-slate-500">{{ mem.data_nascimento|date:"d/m" }}</span>
+                </div>
+                {% empty %}
+                <p class="text-sm text-slate-400 py-4 text-center">Nenhum aniversariante registrado neste mês.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
