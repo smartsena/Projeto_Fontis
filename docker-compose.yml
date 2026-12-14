@@ -24,7 +24,7 @@ services:
     ports:
       - "${POSTGRES_PORT:-5432}:5432"
     volumes:
-      - postgres_data:/var/lib/postgresql/data
+      - ./repository/postgres_data:/var/lib/postgresql/data
       - ./docker/init-postgis.sh:/docker-entrypoint-initdb.d/init-postgis.sh:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-fontis_user} -d ${DB_NAME:-fontis_db}"]
@@ -49,8 +49,8 @@ services:
              python manage.py runserver 0.0.0.0:8000"
     volumes:
       - .:/app
-      - static_volume:/app/staticfiles
-      - media_volume:/app/media
+      - ./repository/staticfiles:/app/staticfiles
+      - ./repository/media:/app/media
     ports:
       - "${DJANGO_PORT:-8000}:8000"
     env_file:
@@ -62,16 +62,8 @@ services:
       - fontis_network
 
 # ==============================================================================
-# Volumes e Redes Persistentes
+# Redes Persistentes (Volumes mapeados localmente em ./repository/)
 # ==============================================================================
-volumes:
-  postgres_data:
-    driver: local
-  static_volume:
-    driver: local
-  media_volume:
-    driver: local
-
 networks:
   fontis_network:
     driver: bridge

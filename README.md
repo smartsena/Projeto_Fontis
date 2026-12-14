@@ -45,6 +45,11 @@ Fontis_v01/
 ├── docker/
 │   └── init-postgis.sh       # Script de inicialização automática das extensões PostGIS
 │
+├── repository/               # Volumes locais persistentes (fora dos contêineres)
+│   ├── postgres_data/        # Dados do banco PostgreSQL / PostGIS
+│   ├── media/                # Fotos de membros e arquivos enviados
+│   └── staticfiles/          # Arquivos estáticos coletados
+│
 ├── fontis_project/            # Configurações globais do Django
 │   ├── settings.py           # Configurado com PostGIS, REST Framework GIS, CORS, etc.
 │   ├── urls.py               # Roteamento central e personalização do Admin

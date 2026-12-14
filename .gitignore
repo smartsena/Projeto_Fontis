@@ -35,6 +35,9 @@ staticfiles/
 venv/
 ENV/
 
+# Dados persistentes e volumes locais Docker (PostgreSQL/PostGIS, mídias e estáticos)
+repository/
+
 # IDEs
 .idea/
 .vscode/
